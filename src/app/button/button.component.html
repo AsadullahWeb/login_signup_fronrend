@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+<table class="user-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Password</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let u of users">
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.pasword }}</td>
+      <td>
+        <button (click)="deleteUser(u._id)">Delete</button>
+        <button (click)="openEditModel(u._id)">Edit</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ✅ Edit Modal -->
+<div *ngIf="isModalOpen" class="modal-overlay">
+  <div class="modal">
+    <h2>Edit User</h2>
+    <form [formGroup]="editForm" (ngSubmit)="updateUser()">
+      <label>Name:</label>
+      <input formControlName="name" />
+
+      <label>Email:</label>
+      <input formControlName="email" />
+
+      <label>Password:</label>
+      <input formControlName="pasword" />
+
+      <label>Confirm Password:</label>
+      <input formControlName="confrmpasword" />
+
+      <button type="submit">Update</button>
+      <button type="button" (click)="closeModal()">Cancel</button>
+    </form>
+  </div>
+</div>

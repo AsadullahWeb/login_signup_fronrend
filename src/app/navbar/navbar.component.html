@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a style="font-size: 20px;" class="navbar-brand" (click)="rot('/asa')">User List</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a style="font-size: 20px;color: black;margin-top: -4px;" class="nav-link active"  (click)="rot('/bba')">task list</a>
+        </li>
+        <li class="nav-item">
+          <a style="font-size: 20px;color: black;margin-top: -4px;" (click)="rot('/button')">create task</a>
+         
+          <!-- <a type="button" (click)="rot('/service')" >service</a> -->
+         
+         
+        </li>
+        <!-- <a style="margin-left: 9px;font-size: 20px;margin-top: 5px; cursor: pointer;" (click)="getdata()">read</a>
+        <a style="margin-left: 15px;font-size: 20px;margin-top: 5px; cursor: pointer;" (click)="post()">get</a>
+        <a style="margin-left: 15px;font-size: 20px;margin-top: 5px; cursor: pointer;" (click)="put()">post</a>
+        <a style="margin-left: 15px;font-size: 20px;margin-top: 5px; cursor: pointer;" (click)="Delete()">Delete</a> -->
+   
+      </ul>
+      <app-new></app-new>
+    </div>
+  </div>
+
+</nav>
+<button class="button" (click)="logout()">Logout</button>
+
+<!-- <table>
+  <thead>
+    <tr>
+      <th>userId</th>
+      <th>id</th>
+      <th>title</th>
+      <th>completed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let d of data"> <td>{{d.userId}}</td>
+      <td>{{d.id}}</td>
+      <td>{{d.title}}</td>
+      <td>{{d.completed}}</td>
+    </tr>
+  </tbody>
+</table> -->

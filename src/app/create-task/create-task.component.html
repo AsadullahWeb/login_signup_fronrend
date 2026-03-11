@@ -1,0 +1,55 @@
+<app-navbar></app-navbar>
+<div class="row">
+  <div class="col-sm-12">
+    <h2 style="margin-top: 40px;"><u id="task">Create Task</u></h2>
+  </div>
+
+  <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+    <div class="col-sm-12">
+
+      <label for="title">Title:</label>
+      <input id="title" formControlName="title" placeholder="Enter title" />
+      <div *ngIf="myForm.get('title')?.invalid && myForm.get('title')?.touched">
+        <small *ngIf="myForm.get('title')?.hasError('required')">Title is required</small>
+        <small *ngIf="myForm.get('title')?.hasError('minlength')">At least 3 characters</small>
+      </div>
+
+      <label for="date">Date:</label>
+      <input type="date" id="date" formControlName="date" placeholder="Enter date" />
+      <div *ngIf="myForm.get('date')?.invalid && myForm.get('date')?.touched">
+        <small *ngIf="myForm.get('date')?.hasError('required')">Date is required</small>
+      </div>
+
+      <label for="lastDate">Last Date:</label>
+      <input type="date" id="lastDate" formControlName="lastDate" placeholder="Enter last date" />
+      <div *ngIf="myForm.get('lastDate')?.invalid && myForm.get('lastDate')?.touched">
+        <small *ngIf="myForm.get('lastDate')?.hasError('required')">Last date is required</small>
+      </div>
+
+      <label for="time">Time:</label>
+      <input type="time" id="time" formControlName="time" placeholder="Enter time" />
+      <div *ngIf="myForm.get('time')?.invalid && myForm.get('time')?.touched">
+        <small *ngIf="myForm.get('time')?.hasError('required')">Time is required</small>
+      </div>
+
+      <label for="description">Description:</label>
+      <input id="description" formControlName="description" placeholder="Enter description" />
+      <div *ngIf="myForm.get('description')?.invalid && myForm.get('description')?.touched">
+        <small *ngIf="myForm.get('description')?.hasError('required')">Description is required</small>
+      </div>
+
+      <label for="label">Label:</label>
+      <input id="label" formControlName="label" placeholder="Enter label" />
+      <div *ngIf="myForm.get('label')?.invalid && myForm.get('label')?.touched">
+        <small *ngIf="myForm.get('label')?.hasError('required')">Label is required</small>
+      </div>
+
+      <br /><br />
+
+      <button type="submit" [disabled]="myForm.invalid">Save</button>
+    </div>
+  </form>
+
+  <br />
+
+  </div>

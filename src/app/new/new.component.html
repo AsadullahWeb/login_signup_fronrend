@@ -1,0 +1,26 @@
+<div>
+<!-- <app-navbar></app-navbar> -->
+    <button type="button" (click)="getdata()">Read</button>
+    <button type="button" (click)="post()">add</button>
+    <button type="button" (click)="put()">put</button>
+    <button type="button" (click)="Delete()">Delete</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>userId</th>
+                <th>id</th>
+                <th>title</th>
+                <th>completed</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let d of data">
+                <td>{{d.userId}}</td>
+                <td>{{d.id}}</td>
+                <td>{{d.title}}</td>
+                <td>{{d.completed}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

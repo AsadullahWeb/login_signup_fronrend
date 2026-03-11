@@ -1,0 +1,130 @@
+/* Body & Center */
+body, .main{
+    margin:0;
+    padding:0;
+    height:100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+/* Glassmorphism Login Card */
+.login-container{
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px;
+    width: 360px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    color:white;
+    text-align:center;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Heading */
+.login-container h2{
+    margin-bottom:25px;
+    font-size:28px;
+    letter-spacing:1px;
+}
+
+/* Labels */
+.login-container label{
+    display:block;
+    text-align:left;
+    margin-top:10px;
+    font-weight:bold;
+    color:white;
+}
+
+/* Inputs */
+.login-container input{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    background: rgba(255,255,255,0.2);
+    color:white;
+    transition:0.3s;
+}
+
+.login-container input::placeholder{
+    color: rgba(255,255,255,0.7);
+}
+
+.login-container input:focus{
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* Error Text */
+.error{
+    color: #ff6b6b;
+    font-size: 13px;
+    text-align:left;
+}
+
+/* Buttons */
+.login-container button,
+.create-btn{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+}
+
+/* Login Button */
+.login-container button{
+    background:#2a5298;
+    color:white;
+}
+
+.login-container button:hover{
+    background:#1e3c72;
+    transform: scale(1.03);
+}
+
+.login-container button:active{
+    background:#162a4a;
+    transform: scale(0.97);
+}
+
+/* Create Account Button */
+.create-btn{
+    background:#28a745;
+    color:white;
+}
+
+.create-btn:hover{
+    background:#1e7e34;
+    transform: scale(1.03);
+}
+
+.create-btn:active{
+    background:#145c23;
+    transform: scale(0.97);
+}
+
+/* Developer Credit */
+.credit{
+    margin-top:20px;
+    font-size:12px;
+    color: rgba(255,255,255,0.7);
+}
+
+/* Responsive */
+@media(max-width:400px){
+    .login-container{
+        width:90%;
+        padding:30px;
+    }
+}

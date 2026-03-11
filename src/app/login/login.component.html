@@ -1,0 +1,79 @@
+<!-- 
+<div class="main">
+
+
+
+
+
+<div class="login-container" style="text-align: center;">
+    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+      <h2>Login</h2>
+  
+      <label class="email" for="email">Email</label>
+      <input id="email" formControlName="email" type="email" placeholder="Enter your email">
+      <small *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched" style="color:red;">
+        Valid email is required!
+      </small>
+  
+      <label class="pass" for="pasword">Password</label>
+      <input id="pasword" formControlName="pasword" type="pasword" placeholder="Enter your password">
+      <small *ngIf="myForm.get('pasword')?.invalid && myForm.get('pasword')?.touched" style="color:red;">
+        Password must be at least 6 characters!
+      </small>
+  
+      <p *ngIf="errorMessage" style="color:red;">{{ errorMessage }}</p>
+  
+      <button type="submit" [disabled]="myForm.invalid">Login</button>
+
+
+         <button type="button" class="create-btn" (click)="Router('/sign')">
+      Create New Account
+    </button>
+    </form>
+ <button style="margin-left: 514px;background-color: blue;color: white;height: 47px;border-radius: 10px;width: 300px;" class="button" (click)="Router('/sign')" id="dd">create new account</button>
+  </div>
+ 
+
+  </div> -->
+
+
+
+
+
+
+  <div class="main">
+  <div class="login-container">
+    <h2>Login</h2>
+    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+      <!-- Email -->
+      <label for="email">Email</label>
+      <input id="email" formControlName="email" type="email" placeholder="Enter your email">
+      <small *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched" class="error">
+        Valid email is required!
+      </small>
+
+      <!-- Password -->
+      <label for="pasword">Password</label>
+      <input id="pasword" formControlName="pasword" type="password" placeholder="Enter your password">
+      <small *ngIf="myForm.get('pasword')?.invalid && myForm.get('pasword')?.touched" class="error">
+        Password must be at least 6 characters!
+      </small>
+
+      <!-- Form Error -->
+      <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+      <!-- Login Button -->
+      <button type="submit" [disabled]="myForm.invalid">Login</button>
+
+      <!-- Create Account Button -->
+      <button type="button" class="create-btn" (click)="Router('/sign')">
+        Create New Account
+      </button>
+
+    </form>
+
+    <!-- Developer Credit -->
+    <p class="credit">Muhammad Asadullah (Full Stack Developer)</p>
+  </div>
+</div>

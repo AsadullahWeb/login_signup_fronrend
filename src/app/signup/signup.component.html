@@ -1,0 +1,134 @@
+<!-- <div class="back">
+  <h2>Sign Up</h2>
+  <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+    <div class="name">
+      <label for="name">Name</label>
+      <input id="name" formControlName="name" placeholder="enter your name" autocomplete="name" />
+      <div *ngIf="myForm.get('name')?.invalid && myForm.get('name')?.touched">
+        <small *ngIf="myForm.get('name')?.hasError('required')" style="color: rgb(25, 0, 255);">
+          Name is required
+        </small>
+        <small *ngIf="myForm.get('name')?.hasError('minlength')" style="color: rgb(0, 26, 255);">
+          3 characters are required
+        </small>
+      </div>
+    </div>
+
+    <div class="email">
+      <label for="email">Email</label>
+      <input id="email" formControlName="email" placeholder="" autocomplete="email" />
+      <div *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched">
+        <small *ngIf="myForm.get('email')?.hasError('required')" style="color: rgb(25, 0, 255);">
+          Email is required
+        </small>
+        <small *ngIf="myForm.get('email')?.hasError('email')" style="color: rgb(0, 26, 255);">
+          Invalid email format
+        </small>
+      </div>
+    </div>
+
+    <div class="pasword">
+      <label for="pasword">Password</label>
+      <input
+        id="pasword" formControlName="pasword"  placeholder="" class="o"  autocomplete="new-password"type="password"
+      />
+      <div *ngIf="myForm.get('pasword')?.invalid && myForm.get('pasword')?.touched">
+        <small *ngIf="myForm.get('pasword')?.hasError('required')" style="color: rgb(25, 0, 255);">
+          This field is required
+        </small>
+        <small *ngIf="myForm.get('pasword')?.hasError('minlength')" style="color: rgb(0, 26, 255);">
+          Minimum 6 characters required
+        </small>
+      </div>
+    </div>
+
+    <div class="confrmpasword">
+      <label for="confrmpasword">Confirm Password</label>
+      <input
+        id="confrmpasword"
+        formControlName="confrmpasword"
+        placeholder=""
+        class="o"
+        type="password"
+        autocomplete="new-password"
+      />
+      <div *ngIf="myForm.get('confrmpasword')?.invalid && myForm.get('confrmpasword')?.touched">
+        <small *ngIf="myForm.get('confrmpasword')?.hasError('required')" style="color: rgb(25, 0, 255);">
+          This field is required
+        </small>
+        <small *ngIf="myForm.get('confrmpasword')?.hasError('minlength')" style="color: rgb(0, 26, 255);">
+          Minimum 6 characters required
+        </small>
+      </div>
+    </div>
+
+    Show Signup button only if NOT update mode
+    <button type="submit" [disabled]="myForm.invalid" class="aa">
+      Signup
+    </button>
+
+    Show Update button only if update mode
+    <button type="button" (click)="onUpdate()" *ngIf="isUpdateMode" class="aa">
+      Update
+    </button>
+  </form>
+</div> -->
+
+
+
+
+
+<div class="main">
+  <div class="signup-container">
+    <h2>Sign Up</h2>
+    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+      <!-- Name -->
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" placeholder="Enter your name" autocomplete="name" />
+        <div *ngIf="myForm.get('name')?.invalid && myForm.get('name')?.touched">
+          <small *ngIf="myForm.get('name')?.hasError('required')" class="error">Name is required</small>
+          <small *ngIf="myForm.get('name')?.hasError('minlength')" class="error">3 characters are required</small>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" placeholder="Enter your email" autocomplete="email" />
+        <div *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched">
+          <small *ngIf="myForm.get('email')?.hasError('required')" class="error">Email is required</small>
+          <small *ngIf="myForm.get('email')?.hasError('email')" class="error">Invalid email format</small>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="pasword">Password</label>
+        <input id="pasword" formControlName="pasword" placeholder="Enter password" type="password" autocomplete="new-password" />
+        <div *ngIf="myForm.get('pasword')?.invalid && myForm.get('pasword')?.touched">
+          <small *ngIf="myForm.get('pasword')?.hasError('required')" class="error">This field is required</small>
+          <small *ngIf="myForm.get('pasword')?.hasError('minlength')" class="error">Minimum 6 characters required</small>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confrmpasword">Confirm Password</label>
+        <input id="confrmpasword" formControlName="confrmpasword" placeholder="Confirm password" type="password" autocomplete="new-password" />
+        <div *ngIf="myForm.get('confrmpasword')?.invalid && myForm.get('confrmpasword')?.touched">
+          <small *ngIf="myForm.get('confrmpasword')?.hasError('required')" class="error">This field is required</small>
+          <small *ngIf="myForm.get('confrmpasword')?.hasError('minlength')" class="error">Minimum 6 characters required</small>
+        </div>
+      </div>
+
+      <!-- Signup / Update Buttons -->
+      <button type="submit" [disabled]="myForm.invalid" class="btn">Signup</button>
+      <button type="button" (click)="onUpdate()" *ngIf="isUpdateMode" class="btn">Update</button>
+    </form>
+
+    <!-- Developer Credit -->
+    <p class="credit">Muhammad Asadullah (Full Stack Developer)</p>
+  </div>
+</div>

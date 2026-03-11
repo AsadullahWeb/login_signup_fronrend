@@ -1,0 +1,30 @@
+<app-navbar></app-navbar>
+<div *ngIf="submittedData.length > 0">
+  <h3>Submitted Tasks:</h3>
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Last Date</th>
+        <th>Time</th>
+        <th>Description</th>
+        <th>Label</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of submittedData; let i = index">
+        <td>{{ task.titlee }}</td>
+        <td>{{ task.date }}</td>
+        <td>{{ task.lastDate }}</td>
+        <td>{{ task.time }}</td>
+        <td>{{ task.description }}</td>
+        <td>{{ task.label }}</td>
+        <td>
+          <button type="button" (click)="deleteUser(i)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

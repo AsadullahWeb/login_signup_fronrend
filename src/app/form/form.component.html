@@ -1,0 +1,69 @@
+<div>
+    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+        <label for="name">Name</label>
+        <input id="name" formControlName="name">
+        <div *ngIf="myForm.get('name')?.invalid && myForm.get('name')?.touched">
+            <small *ngIf="myForm.get('name')?.hasError('required')">name is required</small>
+            <small *ngIf="myForm.get('name')?.hasError('minlength')">At least three chracter is required</small>
+        </div>
+        <br>
+        <button type="submit" [disabled]="myForm.invalid">Submit</button>
+    </form>
+</div>
+<!-- <h2>All Registered Users</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>name</th>
+      <th>email</th>
+      <th>Pasword</th>
+     <th> confrmpasword</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.pasword }}</td>
+      <td> confrmpasword </td>
+    </tr>
+  </tbody>
+</table>
+ -->
+
+ <!-- tsimport { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+interface User {
+  name: string;
+  email: string;
+  pasword: number;
+   confrmpasword:number
+}
+
+@Component({
+  selector: 'app-user-table',
+  templateUrl: './user-table.component.html'
+})
+export class UserTableComponent implements OnInit {
+  users: User[] = [];
+
+  constructor(private http: HttpClient) {}
+
+  ngOnInit(): void {
+    this.getUsers();
+  }
+
+  getUsers(): void {
+    this.http.get<User[]>('http://localhost:4500/users').subscribe({
+      next: (data) => {
+        this.users = data;
+      },
+      error: (error) => {
+        console.error('Error fetching users:', error);
+      }
+    });
+  }
+}
+ -->
